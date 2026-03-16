@@ -1,0 +1,66 @@
+﻿@model LMS_Project.Models.Course
+
+@{
+    ViewData["Title"] = "Delete Course";
+}
+
+@section Styles {
+    <script src="https://cdn.tailwindcss.com"></script>
+}
+
+<div class="container mt-5 mb-5 d-flex justify-content-center">
+    <div class="bg-white p-4 rounded shadow w-100" style="max-width: 500px;">
+        <h2 class="text-center fw-semibold text-dark mb-3">Delete Course</h2>
+        <hr />
+
+        <h4 class="text-center text-danger mb-4">Are you sure you want to delete this course?</h4>
+
+        <dl class="row">
+            <dt class="col-sm-4 font-medium text-gray-700">
+                @Html.DisplayNameFor(model => model.CourseName)
+            </dt>
+            <dd class="col-sm-8 mb-3">
+                @Html.DisplayFor(model => model.CourseName)
+            </dd>
+
+            <dt class="col-sm-4 font-medium text-gray-700">
+                @Html.DisplayNameFor(model => model.Description)
+            </dt>
+            <dd class="col-sm-8 mb-3">
+                @Html.DisplayFor(model => model.Description)
+            </dd>
+
+            <dt class="col-sm-4 font-medium text-gray-700">
+                @Html.DisplayNameFor(model => model.Title)
+            </dt>
+            <dd class="col-sm-8 mb-3">
+                @Html.DisplayFor(model => model.Title)
+            </dd>
+
+            <dt class="col-sm-4 font-medium text-gray-700">
+                @Html.DisplayNameFor(model => model.Price)
+            </dt>
+            <dd class="col-sm-8 mb-3">
+                @Html.DisplayFor(model => model.Price)
+            </dd>
+
+            <dt class="col-sm-4 font-medium text-gray-700">
+                Image
+            </dt>
+            <dd class="col-sm-8 mb-3">
+                <img src="@Url.Content(string.IsNullOrEmpty(Model.ImageUrl) ? "/images/courses/course.jpg" : "/images/courses/" + Model.ImageUrl)"
+                     alt="@Model.CourseName"
+                     class="img-thumbnail"
+                     style="height: 150px; object-fit: cover;" />
+            </dd>
+        </dl>
+
+        <form asp-action="DeleteConfirmed" method="post">
+            <input type="hidden" name="id" value="@Model.CourseId" />
+            <div class="d-flex justify-content-between">
+                <input type="submit" value="Delete" class="btn btn-danger" />
+                <a asp-action="ManageCourses" asp-controller="Admin" class="btn btn-outline-primary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,9 @@
+# Ignore appsettings files with secrets
+LMS_Project/appsettings.json
+
+# Ignore Visual Studio temporary files
+*.user
+*.suo
+*.vscode/
+bin/
+obj/
